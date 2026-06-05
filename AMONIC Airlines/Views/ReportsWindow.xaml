@@ -1,0 +1,50 @@
+﻿<Window x:Class="AMONIC_Airlines.Views.ReportsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Отчёты по опросам" Height="650" Width="1000" WindowStartupLocation="CenterOwner">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#196AA6">
+            <Grid>
+                <Image Source="/logo.png" Width="100" VerticalAlignment="Center" Margin="10,0,0,0" HorizontalAlignment="Left"/>
+                <TextBlock Text="Отчёты по удовлетворённости клиентов" FontSize="16" Foreground="White" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                <Button Content="ДЕТАЛЬНЫЙ ОТЧЁТ" Click="BtnDetailed_Click" Style="{StaticResource Btn}" Height="35" HorizontalAlignment="Right" Margin="0,0,120,0"/>
+                <Button Content="ЗАКРЫТЬ" Click="BtnExit_Click" Style="{StaticResource DangerBtn}" Height="35" HorizontalAlignment="Right" Margin="0,0,10,0"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Background="#FFFACB" Padding="12" Margin="10,10,10,5" CornerRadius="5">
+            <Grid>
+                <TextBlock Text="Сводный отчёт" FontWeight="Bold" FontSize="14" Foreground="#196AA6" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                <TextBlock x:Name="txtSampleSize" FontSize="12" HorizontalAlignment="Right"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Background="White" Padding="10" Margin="10,0,10,5" CornerRadius="5" BorderBrush="#DDD" BorderThickness="1">
+            <WrapPanel>
+                <TextBlock Text="Оценки:" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                <TextBlock Text="1 - Великолепно" Foreground="#196AA6" Margin="0,0,15,0"/>
+                <TextBlock Text="2 - Очень хорошо" Foreground="#F79420" Margin="0,0,15,0"/>
+                <TextBlock Text="3 - Хорошо" Foreground="#064B66" Margin="0,0,15,0"/>
+                <TextBlock Text="4 - Нормально" Foreground="#00A0BB" Margin="0,0,15,0"/>
+                <TextBlock Text="5 - Нужно улучшить" Foreground="#0D4F4C" Margin="0,0,15,0"/>
+                <TextBlock Text="6 - Плохо" Foreground="#132B4F" Margin="0,0,15,0"/>
+                <TextBlock Text="7 - Не знаю" Foreground="#C2912E" Margin="0,0,15,0"/>
+            </WrapPanel>
+        </Border>
+
+        <DataGrid x:Name="dgSummary" Grid.Row="3" AutoGenerateColumns="False" IsReadOnly="True" Margin="10" AlternatingRowBackground="#FFFACB">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Вопрос" Binding="{Binding Question}" Width="500"/>
+                <DataGridTextColumn Header="Средняя оценка" Binding="{Binding AverageScore}" Width="120"/>
+                <DataGridTextColumn Header="Количество ответов" Binding="{Binding ResponseCount}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
