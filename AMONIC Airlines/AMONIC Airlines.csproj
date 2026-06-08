@@ -180,6 +180,9 @@
     <Compile Include="Views\DetailedReport.xaml.cs">
       <DependentUpon>DetailedReport.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\EditScheduleDialog.xaml.cs">
+      <DependentUpon>EditScheduleDialog.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\ExtraServicesReportWindow.xaml.cs">
       <DependentUpon>ExtraServicesReportWindow.xaml</DependentUpon>
     </Compile>
@@ -228,6 +231,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\DetailedReport.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\EditScheduleDialog.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

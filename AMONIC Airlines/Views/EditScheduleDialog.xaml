@@ -1,0 +1,56 @@
+﻿<Window x:Class="AMONIC_Airlines.Views.EditScheduleDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование рейса" Height="550" Width="500" WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Background="#196AA6">
+        <Border Background="White" Margin="15" CornerRadius="8">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="20">
+
+                    <TextBlock Text="РЕДАКТИРОВАНИЕ РЕЙСА" FontSize="16" FontWeight="Bold" Foreground="#196AA6" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+                    <TextBlock Text="Номер рейса" FontSize="12" Foreground="#333" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="txtFlightNumber" FontSize="14" FontWeight="Bold" Foreground="#196AA6" Margin="0,0,0,15"/>
+
+                    <TextBlock Text="Дата вылета" FontSize="12" Foreground="#333" Margin="0,0,0,5"/>
+                    <DatePicker x:Name="dpDate" Height="35" Margin="0,0,0,15"/>
+
+                    <TextBlock Text="Время вылета (ЧЧ:ММ:СС)" FontSize="12" Foreground="#333" Margin="0,0,0,5"/>
+                    <TextBox x:Name="txtTime" Height="35" Margin="0,0,0,15"/>
+                    <TextBlock x:Name="lblTimeError" Foreground="Red" FontSize="10" Visibility="Collapsed" Margin="0,-10,0,10"/>
+
+                    <TextBlock Text="Аэропорт вылета" FontSize="12" Foreground="#333" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="cmbFromAirport" Height="35" Margin="0,0,0,15" DisplayMemberPath="Name" SelectedValuePath="ID"/>
+
+                    <TextBlock Text="Аэропорт прибытия" FontSize="12" Foreground="#333" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="cmbToAirport" Height="35" Margin="0,0,0,15" DisplayMemberPath="Name" SelectedValuePath="ID"/>
+                    <TextBlock x:Name="lblAirportError" Foreground="Red" FontSize="10" Visibility="Collapsed" Margin="0,-10,0,10"/>
+
+                    <TextBlock Text="Тип самолёта" FontSize="12" Foreground="#333" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="cmbAircraft" Height="35" Margin="0,0,0,15" DisplayMemberPath="Name" SelectedValuePath="ID"/>
+
+                    <TextBlock Text="Цена эконом-класса" FontSize="12" Foreground="#333" Margin="0,0,0,5"/>
+                    <TextBox x:Name="txtEconomyPrice" Height="35" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="lblPriceError" Foreground="Red" FontSize="10" Visibility="Collapsed" Margin="0,-5,0,10"/>
+
+                    <TextBlock Text="Цена бизнес-класса (авторасчёт +35%)" FontSize="11" Foreground="#666" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="txtBusinessPrice" FontSize="13" FontWeight="Bold" Foreground="#F79420" Margin="0,0,0,15"/>
+
+                    <TextBlock Text="Цена первого класса (авторасчёт +30% от бизнес)" FontSize="11" Foreground="#666" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="txtFirstClassPrice" FontSize="13" FontWeight="Bold" Foreground="#F79420" Margin="0,0,0,20"/>
+
+                    <TextBlock Text="Статус рейса" FontSize="12" Foreground="#333" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="cmbStatus" Height="35" Margin="0,0,0,20">
+                        <ComboBoxItem Content="Подтверждён (OK)" IsSelected="True"/>
+                        <ComboBoxItem Content="Отменён (CANCELLED)"/>
+                    </ComboBox>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Button x:Name="btnSave" Content="СОХРАНИТЬ" Click="BtnSave_Click" Style="{StaticResource Btn}" Width="120" Height="35"/>
+                        <Button x:Name="btnCancel" Content="ОТМЕНА" Click="BtnCancel_Click" Style="{StaticResource DangerBtn}" Width="120" Height="35" Margin="10,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>

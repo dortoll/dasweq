@@ -152,88 +152,38 @@ namespace AMONIC_Airlines.Views
 
             Schedule selected = (Schedule)dgSchedules.SelectedItem;
 
-            Window editWindow = new Window
+            using (SqlConnection conn = DatabaseHelper.GetConnection())
             {
-                Title = "Редактирование рейса",
-                Width = 400,
-                Height = 350,
-                WindowStartupLocation = WindowStartupLocation.CenterOwner,
-                ResizeMode = ResizeMode.NoResize
-            };
+                conn.Open();
+                SqlCommand cmd = new SqlCommand(
+                    "SELECT s.Date, s.Time, s.FlightNumber, s.EconomyPrice, s.Status, " +
+                    "r.DepartureAirportID, r.ArrivalAirportID, s.AirCraftID " +
+                    "FROM Schedules s " +
+                    "JOIN Routes r ON s.RouteID = r.ID " +
+                    "WHERE s.ID = @id", conn);
+                cmd.Parameters.AddWithValue("@id", selected.ID);
 
-            StackPanel panel = new StackPanel { Margin = new Thickness(20) };
-
-            panel.Children.Add(new TextBlock { Text = "Дата:", Margin = new Thickness(0, 0, 0, 5) });
-            DatePicker dpDate = new DatePicker
-            {
-                SelectedDate = DateTime.ParseExact(selected.Date, "dd.MM.yyyy", null),
-                Height = 30
-            };
-            panel.Children.Add(dpDate);
-
-            panel.Children.Add(new TextBlock { Text = "Время (ЧЧ:ММ:СС):", Margin = new Thickness(0, 10, 0, 5) });
-            TextBox txtTime = new TextBox { Text = selected.Time, Height = 30 };
-            panel.Children.Add(txtTime);
-
-            panel.Children.Add(new TextBlock { Text = "Цена эконом класса:", Margin = new Thickness(0, 10, 0, 5) });
-            TextBox txtPrice = new TextBox
-            {
-                Text = selected.EconomyPrice.Replace("$", "").Replace("₽", ""),
-                Height = 30
-            };
-            panel.Children.Add(txtPrice);
-
-            Button btnSave = new Button
-            {
-                Content = "СОХРАНИТЬ",
-                Style = (Style)FindResource("Btn"),
-                Height = 40,
-                Margin = new Thickness(0, 20, 0, 0)
-            };
-
-            btnSave.Click += (s, ev) =>
-            {
-                if (!dpDate.SelectedDate.HasValue)
+                using (SqlDataReader reader = cmd.ExecuteReader())
                 {
-                    MessageBox.Show("Выберите дату", "Ошибка");
-                    return;
-                }
-                if (!TimeSpan.TryParse(txtTime.Text, out TimeSpan time))
-                {
-                    MessageBox.Show("Неверный формат времени (пример: 14:30:00)", "Ошибка");
-                    return;
-                }
-                if (!decimal.TryParse(txtPrice.Text, out decimal price))
-                {
-                    MessageBox.Show("Неверный формат цены", "Ошибка");
-                    return;
-                }
-                if (price < 0)
-                {
-                    MessageBox.Show("Цена не может быть отрицательной", "Ошибка");
-                    return;
-                }
+                    if (reader.Read())
+                    {
+                        DateTime date = reader.GetDateTime(0);
+                        TimeSpan time = reader.GetTimeSpan(1);
+                        string flightNumber = reader[2].ToString();
+                        decimal economyPrice = reader.GetDecimal(3);
+                        string status = reader[4].ToString();
+                        int fromId = reader.GetInt32(5);
+                        int toId = reader.GetInt32(6);
+                        int aircraftId = reader.GetInt32(7);
 
-                using (SqlConnection conn = DatabaseHelper.GetConnection())
-                {
-                    conn.Open();
-                    SqlCommand cmd = new SqlCommand(
-                        "UPDATE Schedules SET Date = @Date, Time = @Time, EconomyPrice = @Price, BusinessPrice = @BusPrice WHERE ID = @ID", conn);
-                    cmd.Parameters.AddWithValue("@Date", dpDate.SelectedDate.Value);
-                    cmd.Parameters.AddWithValue("@Time", time);
-                    cmd.Parameters.AddWithValue("@Price", price);
-                    cmd.Parameters.AddWithValue("@BusPrice", price * 1.35m);
-                    cmd.Parameters.AddWithValue("@ID", selected.ID);
-                    cmd.ExecuteNonQuery();
+                        EditScheduleDialog dialog = new EditScheduleDialog(
+                            selected.ID, flightNumber, date, time, fromId, toId, aircraftId, economyPrice, status);
+                        dialog.Owner = this;
+                        if (dialog.ShowDialog() == true)
+                            LoadSchedules();
+                    }
                 }
-                LoadSchedules();
-                editWindow.Close();
-                MessageBox.Show("Рейс обновлён", "Успех");
-            };
-            panel.Children.Add(btnSave);
-
-            editWindow.Content = panel;
-            editWindow.ShowDialog();
+            }
         }
 
         private void BtnImport_Click(object sender, RoutedEventArgs e)
